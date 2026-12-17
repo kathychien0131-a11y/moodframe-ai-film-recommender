@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -26,7 +27,7 @@ section{padding:65px 0;border-top:1px solid var(--sand)}.section-head{display:fl
 h2{font-size:clamp(30px,4vw,43px);margin:9px 0}.sub{color:var(--muted);max-width:530px;font-size:14px}
 .panel{background:var(--paper);border:1px solid var(--sand);padding:28px;border-radius:5px}
 .moods{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 25px}
-.chip{border:1px solid var(--sand);background:transparent;border-radius:30px;padding:9px 16px;color:var(--ink)}
+.chip{border:1px solid var(--sand);background:transparent;border-radius:30px;padding:9px 16px;color:var(--ink);transition:background .2s,color .2s}
 .chip[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
 label{display:block;font-size:13px;font-weight:bold;margin:18px 0 8px}
 select,textarea{width:100%;border:1px solid var(--sand);background:white;border-radius:3px;padding:12px;color:var(--ink)}
@@ -62,17 +63,19 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:12px;display:flex;justif
 </section>
 
 <section id="mood">
-  <div class="section-head"><div><div class="eyebrow">01 / MOOD MATCH</div><h2 data-i18n="moodTitle">你現在的心情是？</h2></div><div class="sub" data-i18n="moodSub">選擇最接近現在的感受，也可以補充你想看的故事類型。</div></div>
+  <div class="section-head"><div><div class="eyebrow">01 / MOOD MATCH</div><h2 data-i18n="moodTitle">你現在的心情是？</h2></div><div class="sub" data-i18n="moodSub">選擇最接近現在的感受，可以複選，也可以補充你想看的故事類型。</div></div>
   <div class="panel">
     <div class="moods" id="moods">
-      <button class="chip" aria-pressed="false" data-mood="開心" data-en="Happy">☀ 開心</button>
-      <button class="chip" aria-pressed="false" data-mood="難過" data-en="Sad">☁ 難過</button>
-      <button class="chip" aria-pressed="false" data-mood="疲憊" data-en="Tired">◒ 疲憊</button>
-      <button class="chip" aria-pressed="false" data-mood="焦慮" data-en="Anxious">〰 焦慮</button>
-      <button class="chip" aria-pressed="false" data-mood="無聊" data-en="Bored">✳ 無聊</button>
-      <button class="chip" aria-pressed="false" data-mood="平靜" data-en="Calm">○ 平靜</button>
-      <button class="chip" aria-pressed="false" data-mood="懷舊" data-en="Nostalgic">⌁ 懷舊</button>
-      <button class="chip" aria-pressed="false" data-mood="迷惘" data-en="Lost">✧ 迷惘</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="開心" data-en="Happy">☀ 開心</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="難過" data-en="Sad">☁ 難過</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="疲憊" data-en="Tired">◒ 疲憊</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="焦慮" data-en="Anxious">〰 焦慮</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="無聊" data-en="Bored">✳ 無聊</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="平靜" data-en="Calm">○ 平靜</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="懷舊" data-en="Nostalgic">⌁ 懷舊</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="迷惘" data-en="Lost">✧ 迷惘</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="孤單" data-en="Lonely">♡ 孤單</button>
+      <button class="chip" type="button" aria-pressed="false" data-mood="充滿希望" data-en="Hopeful">✦ 充滿希望</button>
     </div>
     <label for="kind" data-i18n="kindLabel">今天想看什麼？</label>
     <select id="kind"><option value="不限">電影或影集都可以</option><option value="電影">電影</option><option value="影集">影集</option></select>
@@ -102,26 +105,142 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:12px;display:flex;justif
 <footer><div>MOODFRAME © 2026</div><div data-i18n="footer">A story for the way you feel.</div></footer>
 </div>
 <script>
-let selectedMood=null, english=false;
-const copy={
-zh:{navMood:"心情推薦",navFeatures:"探索功能",navQuiz:"角色測驗",heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",heroTitle:"讓心情，<br>帶你找到下一個故事。",heroText:"有時候，我們不是不知道要看什麼，而是不知道現在適合看什麼。從此刻的感受出發，找到一部剛剛好的電影或影集。",heroButton:"從心情開始探索 ↗",moodTitle:"你現在的心情是？",moodSub:"選擇最接近現在的感受，也可以補充你想看的故事類型。",kindLabel:"今天想看什麼？",goalLabel:"希望看完後有什麼感受？",extraLabel:"還有什麼想告訴我們的嗎？（選填）",recommend:"幫我找一部作品 ↗",prototypeNote:"原型展示：目前推薦結果為示範內容，尚未連接 AI 或即時影視資料庫。",featuresTitle:"不只是找片，而是探索。",featuresSub:"從當下心情出發，讓每一次觀看都更有方向。",f1Title:"Mood Match",f1Text:"用心情與觀影期待找到符合當下需求的作品。",f2Title:"Your Next Watch",f2Text:"從主推薦延伸到相似故事、相同感受與不同風格。",f3Title:"Character Quiz",f3Text:"透過趣味問答，探索你與影視角色的相似特質。",quizTitle:"你是哪一種影視角色？",quizText:"用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。測驗功能目前仍在規劃中。",quizButton:"即將推出",footer:"A story for the way you feel."},
-en:{navMood:"Mood Match",navFeatures:"Explore",navQuiz:"Character Quiz",heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",heroTitle:"Let your mood<br>lead you to a story.",heroText:"Sometimes, the question isn't what to watch, but what feels right to watch now. Start with how you feel and find a film or series for this moment.",heroButton:"Explore by mood ↗",moodTitle:"How are you feeling?",moodSub:"Choose the feeling closest to yours, then tell us what kind of story you want.",kindLabel:"What would you like to watch?",goalLabel:"How would you like to feel afterwards?",extraLabel:"Anything else to tell us? (Optional)",recommend:"Find a story for me ↗",prototypeNote:"Prototype: recommendations are sample content. AI and live movie data are not connected yet.",featuresTitle:"More than finding a film. It's discovery.",featuresSub:"Start with your mood and make your next watch more intentional.",f1Title:"Mood Match",f1Text:"Find a title based on your mood and viewing intention.",f2Title:"Your Next Watch",f2Text:"Explore related stories, matching feelings and different perspectives.",f3Title:"Character Quiz",f3Text:"Discover which character traits feel most like you.",quizTitle:"Which screen character are you?",quizText:"Answer a few light questions and discover your story-character type. The quiz is still in development.",quizButton:"Coming soon",footer:"A story for the way you feel."}
+let selectedMoods=[], english=false;
+
+const moodIcons={
+"開心":"☀","難過":"☁","疲憊":"◒","焦慮":"〰","無聊":"✳",
+"平靜":"○","懷舊":"⌁","迷惘":"✧","孤單":"♡","充滿希望":"✦"
 };
-document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));btn.setAttribute("aria-pressed","true");selectedMood=btn.dataset.mood;}));
+
+const copy={
+zh:{
+navMood:"心情推薦",navFeatures:"探索功能",navQuiz:"角色測驗",
+heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",
+heroTitle:"讓心情，<br>帶你找到下一個故事。",
+heroText:"有時候，我們不是不知道要看什麼，而是不知道現在適合看什麼。從此刻的感受出發，找到一部剛剛好的電影或影集。",
+heroButton:"從心情開始探索 ↗",
+moodTitle:"你現在的心情是？",
+moodSub:"選擇最接近現在的感受，可以複選，也可以補充你想看的故事類型。",
+kindLabel:"今天想看什麼？",
+goalLabel:"希望看完後有什麼感受？",
+extraLabel:"還有什麼想告訴我們的嗎？（選填）",
+recommend:"幫我找一部作品 ↗",
+prototypeNote:"原型展示：目前推薦結果為示範內容，尚未連接 AI 或即時影視資料庫。",
+featuresTitle:"不只是找片，而是探索。",
+featuresSub:"從當下心情出發，讓每一次觀看都更有方向。",
+f1Title:"Mood Match",f1Text:"用心情與觀影期待找到符合當下需求的作品。",
+f2Title:"Your Next Watch",f2Text:"從主推薦延伸到相似故事、相同感受與不同風格。",
+f3Title:"Character Quiz",f3Text:"透過趣味問答，探索你與影視角色的相似特質。",
+quizTitle:"你是哪一種影視角色？",
+quizText:"用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。測驗功能目前仍在規劃中。",
+quizButton:"即將推出",footer:"A story for the way you feel."
+},
+en:{
+navMood:"Mood Match",navFeatures:"Explore",navQuiz:"Character Quiz",
+heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",
+heroTitle:"Let your mood<br>lead you to a story.",
+heroText:"Sometimes, the question isn't what to watch, but what feels right to watch now. Start with how you feel and find a film or series for this moment.",
+heroButton:"Explore by mood ↗",
+moodTitle:"How are you feeling?",
+moodSub:"Choose one or more feelings closest to yours, then tell us what kind of story you want.",
+kindLabel:"What would you like to watch?",
+goalLabel:"How would you like to feel afterwards?",
+extraLabel:"Anything else to tell us? (Optional)",
+recommend:"Find a story for me ↗",
+prototypeNote:"Prototype: recommendations are sample content. AI and live movie data are not connected yet.",
+featuresTitle:"More than finding a film. It's discovery.",
+featuresSub:"Start with your mood and make your next watch more intentional.",
+f1Title:"Mood Match",f1Text:"Find a title based on your mood and viewing intention.",
+f2Title:"Your Next Watch",f2Text:"Explore related stories, matching feelings and different perspectives.",
+f3Title:"Character Quiz",f3Text:"Discover which character traits feel most like you.",
+quizTitle:"Which screen character are you?",
+quizText:"Answer a few light questions and discover your story-character type. The quiz is still in development.",
+quizButton:"Coming soon",footer:"A story for the way you feel."
+}
+};
+
+function renderMoodButtons(){
+ document.querySelectorAll(".chip").forEach(btn=>{
+  const mood=btn.dataset.mood;
+  btn.textContent=moodIcons[mood]+" "+(english?btn.dataset.en:mood);
+ });
+}
+
+document.querySelectorAll(".chip").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const mood=btn.dataset.mood;
+  const index=selectedMoods.indexOf(mood);
+
+  if(index===-1){
+   selectedMoods.push(mood);
+   btn.setAttribute("aria-pressed","true");
+  }else{
+   selectedMoods.splice(index,1);
+   btn.setAttribute("aria-pressed","false");
+  }
+
+  document.getElementById("result").style.display="none";
+ });
+});
+
 document.getElementById("recommendBtn").addEventListener("click",()=>{
  const result=document.getElementById("result");
- if(!selectedMood){result.style.display="block";result.innerHTML=english?"<strong>Choose a mood first.</strong><p>Select one feeling above to continue.</p>":"<strong>先選擇一個心情吧！</strong><p>選擇上方最接近你現在感受的選項，再來看看推薦結果。</p>";return;}
- const goal=document.getElementById("goal").value, kind=document.getElementById("kind").value, extra=document.getElementById("extra").value.trim();
+
+ if(selectedMoods.length===0){
+  result.style.display="block";
+  result.innerHTML=english
+   ?"<strong>Choose at least one mood first.</strong><p>Select one or more feelings above to continue.</p>"
+   :"<strong>先選擇至少一個心情吧！</strong><p>你可以選擇一種或多種心情，再來看看推薦結果。</p>";
+  return;
+ }
+
+ const goal=document.getElementById("goal").value;
+ const kind=document.getElementById("kind").value;
+ const extra=document.getElementById("extra").value.trim();
+
+ const moodText=selectedMoods.join("、");
+ const moodEnglish=selectedMoods.map(mood=>{
+  const btn=document.querySelector(`.chip[data-mood="${mood}"]`);
+  return btn.dataset.en;
+ }).join(", ");
+
  result.style.display="block";
- result.innerHTML=english?`<div class="eyebrow">YOUR MOOD SNAPSHOT</div><h3>A story for your ${document.querySelector('.chip[aria-pressed="true"]').dataset.en.toLowerCase()} moment</h3><p><b>Format:</b> ${kind} &nbsp; <b>Viewing intention:</b> ${goal}</p><p><b>Your note:</b> ${extra||"No extra note"}</p><p>This is a prototype interaction. A real AI recommendation will be connected in a later development stage.</p>`:`<div class="eyebrow">YOUR MOOD SNAPSHOT</div><h3>為「${selectedMood}」的此刻，找一個故事。</h3><p><b>想看的形式：</b>${kind}　<b>觀影期待：</b>${goal}</p><p><b>補充描述：</b>${extra||"尚未補充"}</p><p>這是原型互動示範；真正的 AI 影視推薦將在後續開發階段串接。</p>`;
+
+ result.innerHTML=english
+ ?`<div class="eyebrow">YOUR MOOD SNAPSHOT</div>
+   <h3>A story for how you're feeling.</h3>
+   <p><b>Your moods:</b> ${moodEnglish}</p>
+   <p><b>Format:</b> ${kind} &nbsp; <b>Viewing intention:</b> ${goal}</p>
+   <p><b>Your note:</b> ${extra||"No extra note"}</p>
+   <p>This is a prototype interaction. A real AI recommendation will be connected in a later development stage.</p>`
+ :`<div class="eyebrow">YOUR MOOD SNAPSHOT</div>
+   <h3>為「${moodText}」的此刻，找一個故事。</h3>
+   <p><b>想看的形式：</b>${kind}　<b>觀影期待：</b>${goal}</p>
+   <p><b>補充描述：</b>${extra||"尚未補充"}</p>
+   <p>這是原型互動示範；真正的 AI 影視推薦將在後續開發階段串接。</p>`;
+
  result.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
+
 document.getElementById("langBtn").addEventListener("click",()=>{
- english=!english;document.documentElement.lang=english?"en":"zh-Hant";document.getElementById("langBtn").textContent=english?"中文":"EN";
- document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(copy[english?"en":"zh"][key])el.innerHTML=copy[english?"en":"zh"][key];});
- document.querySelectorAll(".chip").forEach(btn=>{btn.textContent=btn.textContent.replace(/☀|☁|◒|〰|✳|○|⌁|✧/g,"").trim();const icons={"開心":"☀","難過":"☁","疲憊":"◒","焦慮":"〰","無聊":"✳","平靜":"○","懷舊":"⌁","迷惘":"✧"};btn.textContent=(english?icons[btn.dataset.mood]+" "+btn.dataset.en:icons[btn.dataset.mood]+" "+btn.dataset.mood);});
+ english=!english;
+ document.documentElement.lang=english?"en":"zh-Hant";
+ document.getElementById("langBtn").textContent=english?"中文":"EN";
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  const translation=copy[english?"en":"zh"][key];
+  if(translation)el.innerHTML=translation;
+ });
+
+ renderMoodButtons();
 });
-document.getElementById("quizBtn").addEventListener("click",()=>alert(english?"The character quiz is planned for a future version.":"角色測驗功能正在規劃中，敬請期待！"));
+
+document.getElementById("quizBtn").addEventListener("click",()=>{
+ alert(english
+  ?"The character quiz is planned for a future version."
+  :"角色測驗功能正在規劃中，敬請期待！");
+});
 </script>
 </body>
 </html>
