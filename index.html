@@ -791,9 +791,26 @@ function ratingText(x){
     : (english?"Not rated yet":"尚無評分");
 }
 
+/* 同時支援電影 release_date 與影集 first_air_date */
+function releaseDate(x){
+  return x.release_date||x.first_air_date||"";
+}
+
+/* 日期轉換成時間數值，方便由新到舊排序 */
+function releaseTime(x){
+  const date=releaseDate(x);
+
+  if(!date)return 0;
+
+  const time=Date.parse(date);
+
+  return Number.isNaN(time)?0:time;
+}
+
+/* 不限制年份，只提供年份顯示 */
 function year(x){
-  const d=x.release_date||"";
-  return d.slice(0,4)||(english?"Year unknown":"年份未提供");
+  const date=releaseDate(x);
+  return date.slice(0,4)||(english?"Year unknown":"年份未提供");
 }
 
 function kindName(x){
@@ -809,9 +826,14 @@ function goalName(v){
 async function discover(type,genre){
   const d=await api(`/discover?type=${type}&genre=${genre}`);
 
-  return (d.results||[]).filter(x=>
-    x&&x.id&&x.poster_path&&x.overview&&rating(x)>0
-  );
+  return (d.results||[])
+    .filter(x=>
+      x&&x.id&&x.poster_path&&x.overview&&rating(x)>0
+    )
+    .map(x=>({
+      ...x,
+      media_type:x.media_type||type
+    }));
 }
 
 async function candidatesFor(type,moods,goal){
@@ -843,8 +865,9 @@ async function candidatesFor(type,moods,goal){
   return [...map.values()];
 }
 
+/* 相似作品卡片 */
 function relatedCard(x,i){
-  const title=esc(x.title||"Untitled");
+  const title=esc(x.title||x.name||"Untitled");
   const poster=x.poster_path?IMG+x.poster_path:"";
 
   return `
@@ -899,28 +922,47 @@ async function recommend(){
 
     if(!all.length)throw new Error("NO_MATCH");
 
+    /*
+      排序原則：
+      第一順位：心情／觀影期待符合程度
+      第二順位：上映日期，新片優先
+      第三順位：TMDB 評分
+      不限制作品年份，舊作品仍然有機會被推薦。
+    */
     all.sort((a,b)=>
-      (b._match-a._match)||(rating(b)-rating(a))
+      (b._match-a._match)||
+      (releaseTime(b)-releaseTime(a))||
+      (rating(b)-rating(a))
     );
 
-    const bestGroup=all
-      .filter(x=>x._match===all[0]._match)
-      .slice(0,5);
-
-    const best=bestGroup[
-      Math.floor(Math.random()*bestGroup.length)
-    ];
+    /* 直接選排序第一名，避免隨機抽到較舊作品 */
+    const best=all[0];
 
     const sim=await api(
       `/similar?type=${best.media_type}&id=${best.id}`
     );
 
+    /*
+      相似作品：
+      1. 排除主推薦本身
+      2. 排除沒有海報或沒有評分的作品
+      3. 新上映的作品優先
+      4. 同年份時以評分作為排序參考
+    */
     const similar=(sim.results||[])
       .filter(x=>
         x &&
         x.id!==best.id &&
         x.poster_path &&
         rating(x)>0
+      )
+      .map(x=>({
+        ...x,
+        media_type:x.media_type||best.media_type
+      }))
+      .sort((a,b)=>
+        (releaseTime(b)-releaseTime(a))||
+        (rating(b)-rating(a))
       )
       .slice(0,3);
 
@@ -930,7 +972,7 @@ async function recommend(){
         :m
     ).join(english?", ":"、");
 
-    const title=esc(best.title||"Untitled");
+    const title=esc(best.title||best.name||"Untitled");
     const poster=best.poster_path?IMG+best.poster_path:"";
 
     result.innerHTML=`
