@@ -7,48 +7,162 @@
 <meta name="description" content="MOODFRAME — Find a story for the way you feel.">
 <title>MOODFRAME — Your feelings, framed in stories.</title>
 <style>
-:root{--ivory:#F4F0E8;--ink:#302B28;--terra:#A76F59;--sand:#D9CDBD;--paper:#FFFDFA;--muted:#786E65}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,"Noto Sans TC",sans-serif;line-height:1.6}
-button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 28px}
-header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--sand)}
-.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;font-weight:bold}.tag{font-size:10px;color:var(--muted);letter-spacing:2px}
-nav{display:flex;gap:24px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:13px}nav a:hover{color:var(--terra)}
-.lang{border:1px solid var(--sand);background:transparent;border-radius:30px;padding:7px 14px;color:var(--ink)}
-.hero{padding:88px 0 78px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+:root {
+  --ivory:#F4F0E8;
+  --ink:#302B28;
+  --terra:#A76F59;
+  --sand:#D9CDBD;
+  --paper:#FFFDFA;
+  --muted:#786E65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:Arial,"Noto Sans TC",sans-serif;line-height:1.6
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 28px}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 0;border-bottom:1px solid var(--sand)
+}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;font-weight:bold}
+.tag{font-size:10px;color:var(--muted);letter-spacing:2px}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--terra)}
+.lang{
+  border:1px solid var(--sand);background:transparent;
+  border-radius:30px;padding:7px 14px;color:var(--ink)
+}
+.hero{
+  padding:88px 0 78px;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:50px;align-items:center
+}
 .eyebrow{color:var(--terra);font-size:11px;letter-spacing:2.5px;font-weight:bold}
 h1,h2,h3{font-family:Georgia,"Noto Serif TC",serif;font-weight:500;line-height:1.15}
-h1{font-size:clamp(46px,7vw,76px);margin:18px 0}.hero p{color:var(--muted);max-width:490px;font-size:16px}
-.primary{background:var(--terra);color:white;border:0;border-radius:3px;padding:13px 22px;margin-top:18px}.primary:hover{filter:brightness(.92)}
-.poster-art{min-height:370px;background:linear-gradient(145deg,#b98b73,#d9cdbd 55%,#7d8170);position:relative;overflow:hidden;display:flex;align-items:end;padding:25px}
-.poster-art:before,.poster-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.55);transform:rotate(12deg)}
-.poster-art:before{width:210px;height:290px;top:30px;left:50px}.poster-art:after{width:170px;height:250px;top:70px;left:100px}
-.poster-caption{position:relative;color:white;z-index:1;text-shadow:0 1px 5px #555}.poster-caption small{letter-spacing:3px}
-section{padding:65px 0;border-top:1px solid var(--sand)}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}
-h2{font-size:clamp(30px,4vw,43px);margin:9px 0}.sub{color:var(--muted);max-width:530px;font-size:14px}
+h1{font-size:clamp(46px,7vw,76px);margin:18px 0}
+.hero p{color:var(--muted);max-width:490px;font-size:16px}
+.primary{
+  background:var(--terra);color:white;border:0;border-radius:3px;
+  padding:13px 22px;margin-top:18px
+}
+.primary:hover{filter:brightness(.92)}
+button:disabled{opacity:.6;cursor:wait}
+.poster-art{
+  min-height:370px;background:linear-gradient(145deg,#b98b73,#d9cdbd 55%,#7d8170);
+  position:relative;overflow:hidden;display:flex;align-items:end;padding:25px
+}
+.poster-art:before,.poster-art:after{
+  content:"";position:absolute;border:1px solid rgba(255,255,255,.55);
+  transform:rotate(12deg)
+}
+.poster-art:before{width:210px;height:290px;top:30px;left:50px}
+.poster-art:after{width:170px;height:250px;top:70px;left:100px}
+.poster-caption{position:relative;color:white;z-index:1;text-shadow:0 1px 5px #555}
+.poster-caption small{letter-spacing:3px}
+section{padding:65px 0;border-top:1px solid var(--sand)}
+.section-head{
+  display:flex;justify-content:space-between;gap:20px;
+  align-items:end;margin-bottom:28px
+}
+h2{font-size:clamp(30px,4vw,43px);margin:9px 0}
+.sub{color:var(--muted);max-width:530px;font-size:14px}
 .panel{background:var(--paper);border:1px solid var(--sand);padding:28px;border-radius:5px}
 .moods{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 25px}
-.chip{border:1px solid var(--sand);background:transparent;border-radius:30px;padding:9px 16px;color:var(--ink);transition:background .2s,color .2s}
+.chip{
+  border:1px solid var(--sand);background:transparent;border-radius:30px;
+  padding:9px 16px;color:var(--ink);transition:background .2s,color .2s
+}
 .chip[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
 label{display:block;font-size:13px;font-weight:bold;margin:18px 0 8px}
-select,textarea{width:100%;border:1px solid var(--sand);background:white;border-radius:3px;padding:12px;color:var(--ink)}
+select,textarea{
+  width:100%;border:1px solid var(--sand);background:white;
+  border-radius:3px;padding:12px;color:var(--ink)
+}
 textarea{min-height:90px;resize:vertical}
-.result{display:none;margin-top:22px;background:#f4f0e8;padding:22px;border-left:3px solid var(--terra)}
-.result h3{font-size:25px;margin:5px 0}.result p{margin:7px 0;color:var(--muted)}
+.result{
+  display:none;margin-top:22px;background:#f4f0e8;
+  padding:22px;border-left:3px solid var(--terra)
+}
+.result h3{font-size:25px;margin:5px 0}
+.result p{margin:7px 0;color:var(--muted)}
+.result-status{color:var(--muted);font-size:14px;margin-top:10px}
+.best-card{
+  display:grid;grid-template-columns:190px 1fr;gap:24px;
+  margin-top:18px;background:var(--paper);padding:18px;
+  border:1px solid var(--sand)
+}
+.best-card img{
+  width:100%;display:block;aspect-ratio:2/3;
+  object-fit:cover;background:var(--sand)
+}
+.best-card h3{font-size:29px;margin:6px 0}
+.meta{font-size:12px;color:var(--muted);letter-spacing:.4px}
+.related-title{margin:30px 0 14px;font-family:Georgia,serif;font-size:20px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.movie-card{background:var(--paper);border:1px solid var(--sand);padding:12px;min-width:0}
+.movie-card img,.poster-placeholder{
+  width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--sand);display:block
+}
+.movie-card h4{font-size:15px;margin:10px 0 4px}
+.movie-card p{font-size:12px;color:var(--muted);margin:4px 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .tile{background:var(--paper);border:1px solid var(--sand);padding:23px;min-height:170px}
-.tile .num{color:var(--terra);font-size:11px;letter-spacing:2px}.tile h3{font-size:22px;margin:12px 0 8px}.tile p{font-size:13px;color:var(--muted)}
-.quizbox{display:flex;justify-content:space-between;gap:24px;align-items:center;background:var(--ink);color:var(--ivory);padding:35px}
-.quizbox p{color:#d9cdbd;max-width:550px}.quizbox .primary{background:var(--ivory);color:var(--ink)}
-footer{padding:35px 0 50px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}
-.note{font-size:11px;color:var(--muted);margin-top:14px}
-@media(max-width:760px){.wrap{padding:0 19px}nav{gap:12px}nav a{display:none}.hero{grid-template-columns:1fr;padding:55px 0}.poster-art{min-height:260px}.grid{grid-template-columns:1fr}.quizbox{display:block}.section-head{display:block}footer{display:block}}
+.tile .num{color:var(--terra);font-size:11px;letter-spacing:2px}
+.tile h3{font-size:22px;margin:12px 0 8px}
+.tile p{font-size:13px;color:var(--muted)}
+.quizbox{
+  display:flex;justify-content:space-between;gap:24px;
+  align-items:center;background:var(--ink);color:var(--ivory);padding:35px
+}
+.quizbox p{color:#d9cdbd;max-width:550px}
+.quizbox .primary{background:var(--ivory);color:var(--ink)}
+footer{
+  padding:35px 0;color:var(--muted);font-size:12px;
+  display:flex;justify-content:space-between;gap:20px
+}
+.note,.tmdb-note{font-size:11px;color:var(--muted);margin-top:14px}
+.tmdb-note{padding-bottom:30px}
+@media(max-width:760px){
+  .wrap{padding:0 19px}
+  nav{gap:12px}
+  nav a{display:none}
+  .hero{grid-template-columns:1fr;padding:55px 0}
+  .poster-art{min-height:260px}
+  .grid{grid-template-columns:1fr}
+  .quizbox{display:block}
+  .section-head{display:block}
+  footer{display:block}
+  .best-card{grid-template-columns:115px 1fr;gap:14px;padding:12px}
+  .best-card h3{font-size:21px}
+  .related-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+  .panel{padding:18px}
+  .related-grid{gap:10px}
+  .movie-card{padding:8px}
+  .best-card{grid-template-columns:100px 1fr}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <header>
-  <div><div class="logo">MOODFRAME</div><div class="tag">YOUR FEELINGS, FRAMED IN STORIES.</div></div>
-  <nav><a href="#mood" data-i18n="navMood">心情推薦</a><a href="#features" data-i18n="navFeatures">探索功能</a><a href="#quiz" data-i18n="navQuiz">角色測驗</a><button class="lang" id="langBtn">EN</button></nav>
+  <div>
+    <div class="logo">MOODFRAME</div>
+    <div class="tag">YOUR FEELINGS, FRAMED IN STORIES.</div>
+  </div>
+  <nav>
+    <a href="#mood" data-i18n="navMood">心情推薦</a>
+    <a href="#features" data-i18n="navFeatures">探索功能</a>
+    <a href="#quiz" data-i18n="navQuiz">角色測驗</a>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </nav>
 </header>
 
 <main>
@@ -56,14 +170,33 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:12px;display:flex;justif
   <div>
     <div class="eyebrow" data-i18n="heroEyebrow">A DIFFERENT WAY TO FIND YOUR NEXT WATCH</div>
     <h1 data-i18n="heroTitle">讓心情，<br>帶你找到下一個故事。</h1>
-    <p data-i18n="heroText">有時候，我們不是不知道要看什麼，而是不知道現在適合看什麼。從此刻的感受出發，找到一部剛剛好的電影或影集。</p>
-    <button class="primary" onclick="document.querySelector('#mood').scrollIntoView()" data-i18n="heroButton">從心情開始探索 ↗</button>
+    <p data-i18n="heroText">
+      有時候，我們不是不知道要看什麼，而是不知道現在適合看什麼。
+      從此刻的感受出發，找到一部剛剛好的電影或影集。
+    </p>
+    <button class="primary" id="heroButton" type="button" data-i18n="heroButton">
+      從心情開始探索 ↗
+    </button>
   </div>
-  <div class="poster-art"><div class="poster-caption"><small>ONE MOOD. ONE STORY.</small><h2>Find your<br>next frame.</h2></div></div>
+  <div class="poster-art">
+    <div class="poster-caption">
+      <small>ONE MOOD. ONE STORY.</small>
+      <h2>Find your<br>next frame.</h2>
+    </div>
+  </div>
 </section>
 
 <section id="mood">
-  <div class="section-head"><div><div class="eyebrow">01 / MOOD MATCH</div><h2 data-i18n="moodTitle">你現在的心情是？</h2></div><div class="sub" data-i18n="moodSub">選擇最接近現在的感受，可以複選，也可以補充你想看的故事類型。</div></div>
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">01 / MOOD MATCH</div>
+      <h2 data-i18n="moodTitle">你現在的心情是？</h2>
+    </div>
+    <div class="sub" data-i18n="moodSub">
+      選擇最接近現在的感受，可以複選，也可以補充你想看的故事類型。
+    </div>
+  </div>
+
   <div class="panel">
     <div class="moods" id="moods">
       <button class="chip" type="button" aria-pressed="false" data-mood="開心" data-en="Happy">☀ 開心</button>
@@ -77,42 +210,109 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:12px;display:flex;justif
       <button class="chip" type="button" aria-pressed="false" data-mood="孤單" data-en="Lonely">♡ 孤單</button>
       <button class="chip" type="button" aria-pressed="false" data-mood="充滿希望" data-en="Hopeful">✦ 充滿希望</button>
     </div>
+
     <label for="kind" data-i18n="kindLabel">今天想看什麼？</label>
-    <select id="kind"><option value="不限">電影或影集都可以</option><option value="電影">電影</option><option value="影集">影集</option></select>
+    <select id="kind">
+      <option value="all">電影或影集都可以</option>
+      <option value="movie">電影</option>
+      <option value="tv">影集</option>
+    </select>
+
     <label for="goal" data-i18n="goalLabel">希望看完後有什麼感受？</label>
-    <select id="goal"><option>放鬆一下</option><option>開懷大笑</option><option>感覺被理解</option><option>感動一下</option><option>獲得刺激與驚喜</option><option>想一些事情</option></select>
+    <select id="goal">
+      <option value="relax">放鬆一下</option>
+      <option value="laugh">開懷大笑</option>
+      <option value="understood">感覺被理解</option>
+      <option value="moved">感動一下</option>
+      <option value="surprise">獲得刺激與驚喜</option>
+      <option value="think">想一些事情</option>
+    </select>
+
     <label for="extra" data-i18n="extraLabel">還有什麼想告訴我們的嗎？（選填）</label>
     <textarea id="extra" placeholder="例如：想看節奏輕鬆、角色很有魅力的故事……"></textarea>
-    <button class="primary" id="recommendBtn" data-i18n="recommend">幫我找一部作品 ↗</button>
+
+    <button class="primary" id="recommendBtn" type="button" data-i18n="recommend">
+      幫我找一部作品 ↗
+    </button>
+
     <div class="result" id="result" aria-live="polite"></div>
-    <div class="note" data-i18n="prototypeNote">原型展示：目前推薦結果為示範內容，尚未連接 AI 或即時影視資料庫。</div>
+    <div class="note" data-i18n="prototypeNote">
+      推薦由心情規則搭配 TMDB 影視資料提供，並非 AI 個人化判斷。
+    </div>
   </div>
 </section>
 
 <section id="features">
-  <div class="section-head"><div><div class="eyebrow">02 / THE EXPERIENCE</div><h2 data-i18n="featuresTitle">不只是找片，而是探索。</h2></div><div class="sub" data-i18n="featuresSub">從當下心情出發，讓每一次觀看都更有方向。</div></div>
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">02 / THE EXPERIENCE</div>
+      <h2 data-i18n="featuresTitle">不只是找片，而是探索。</h2>
+    </div>
+    <div class="sub" data-i18n="featuresSub">
+      從當下心情出發，讓每一次觀看都更有方向。
+    </div>
+  </div>
+
   <div class="grid">
-    <article class="tile"><div class="num">01 — DISCOVER</div><h3 data-i18n="f1Title">Mood Match</h3><p data-i18n="f1Text">用心情與觀影期待找到符合當下需求的作品。</p></article>
-    <article class="tile"><div class="num">02 — CONTINUE</div><h3 data-i18n="f2Title">Your Next Watch</h3><p data-i18n="f2Text">從主推薦延伸到相似故事、相同感受與不同風格。</p></article>
-    <article class="tile"><div class="num">03 — PLAY</div><h3 data-i18n="f3Title">Character Quiz</h3><p data-i18n="f3Text">透過趣味問答，探索你與影視角色的相似特質。</p></article>
+    <article class="tile">
+      <div class="num">01 — DISCOVER</div>
+      <h3 data-i18n="f1Title">Mood Match</h3>
+      <p data-i18n="f1Text">用心情與觀影期待找到符合當下需求的作品。</p>
+    </article>
+    <article class="tile">
+      <div class="num">02 — CONTINUE</div>
+      <h3 data-i18n="f2Title">Your Next Watch</h3>
+      <p data-i18n="f2Text">從主推薦延伸到相似故事、相同感受與不同風格。</p>
+    </article>
+    <article class="tile">
+      <div class="num">03 — PLAY</div>
+      <h3 data-i18n="f3Title">Character Quiz</h3>
+      <p data-i18n="f3Text">透過趣味問答，探索你與影視角色的相似特質。</p>
+    </article>
   </div>
 </section>
 
 <section id="quiz">
-  <div class="quizbox"><div><div class="eyebrow" style="color:#d6a58e">A LITTLE SELF-DISCOVERY</div><h2 data-i18n="quizTitle">你是哪一種影視角色？</h2><p data-i18n="quizText">用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。測驗功能目前仍在規劃中。</p></div><button class="primary" id="quizBtn" data-i18n="quizButton">即將推出</button></div>
+  <div class="quizbox">
+    <div>
+      <div class="eyebrow" style="color:#d6a58e">A LITTLE SELF-DISCOVERY</div>
+      <h2 data-i18n="quizTitle">你是哪一種影視角色？</h2>
+      <p data-i18n="quizText">
+        用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。
+        測驗功能目前仍在規劃中。
+      </p>
+    </div>
+    <button class="primary" id="quizBtn" type="button" data-i18n="quizButton">即將推出</button>
+  </div>
 </section>
 </main>
-<footer><div>MOODFRAME © 2026</div><div data-i18n="footer">A story for the way you feel.</div></footer>
-</div>
-<script>
-let selectedMoods=[], english=false;
 
-const moodIcons={
-"開心":"☀","難過":"☁","疲憊":"◒","焦慮":"〰","無聊":"✳",
-"平靜":"○","懷舊":"⌁","迷惘":"✧","孤單":"♡","充滿希望":"✦"
+<footer>
+  <div>MOODFRAME © 2026</div>
+  <div data-i18n="footer">A story for the way you feel.</div>
+</footer>
+
+<div class="tmdb-note">
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+</div>
+</div>
+
+<script>
+"use strict";
+
+const API="https://moodframe-api.kathychien0131.workers.dev";
+const IMG="https://image.tmdb.org/t/p/w500";
+
+let selectedMoods=[];
+let english=false;
+
+const icons={
+  "開心":"☀","難過":"☁","疲憊":"◒","焦慮":"〰",
+  "無聊":"✳","平靜":"○","懷舊":"⌁","迷惘":"✧",
+  "孤單":"♡","充滿希望":"✦"
 };
 
-const copy={
+const text={
 zh:{
 navMood:"心情推薦",navFeatures:"探索功能",navQuiz:"角色測驗",
 heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",
@@ -125,15 +325,38 @@ kindLabel:"今天想看什麼？",
 goalLabel:"希望看完後有什麼感受？",
 extraLabel:"還有什麼想告訴我們的嗎？（選填）",
 recommend:"幫我找一部作品 ↗",
-prototypeNote:"原型展示：目前推薦結果為示範內容，尚未連接 AI 或即時影視資料庫。",
+prototypeNote:"推薦由心情規則搭配 TMDB 影視資料提供，並非 AI 個人化判斷。",
 featuresTitle:"不只是找片，而是探索。",
 featuresSub:"從當下心情出發，讓每一次觀看都更有方向。",
-f1Title:"Mood Match",f1Text:"用心情與觀影期待找到符合當下需求的作品。",
-f2Title:"Your Next Watch",f2Text:"從主推薦延伸到相似故事、相同感受與不同風格。",
-f3Title:"Character Quiz",f3Text:"透過趣味問答，探索你與影視角色的相似特質。",
+f1Title:"Mood Match",
+f1Text:"用心情與觀影期待找到符合當下需求的作品。",
+f2Title:"Your Next Watch",
+f2Text:"從主推薦延伸到相似故事、相同感受與不同風格。",
+f3Title:"Character Quiz",
+f3Text:"透過趣味問答，探索你與影視角色的相似特質。",
 quizTitle:"你是哪一種影視角色？",
 quizText:"用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。測驗功能目前仍在規劃中。",
-quizButton:"即將推出",footer:"A story for the way you feel."
+quizButton:"即將推出",
+footer:"A story for the way you feel.",
+kindAll:"電影或影集都可以",
+kindMovie:"電影",kindTV:"影集",
+gRelax:"放鬆一下",gLaugh:"開懷大笑",
+gUnderstood:"感覺被理解",gMoved:"感動一下",
+gSurprise:"獲得刺激與驚喜",gThink:"想一些事情",
+extraPlaceholder:"例如：想看節奏輕鬆、角色很有魅力的故事……",
+choose:"先選擇至少一個心情吧！你可以複選。",
+loading:"正在從影視資料庫尋找適合你的故事……",
+best:"最適合此刻的選擇",
+related:"你也可能會喜歡",
+pick:"MOODFRAME 為你選出",
+rating:"TMDB 評分",
+intention:"觀影期待",
+noResults:"暫時找不到符合條件的作品，請試試其他心情。",
+noSimilar:"這次暫時沒有找到相似作品。",
+noOverview:"暫無作品簡介。",
+failed:"目前無法取得推薦結果，請稍後再試。",
+yourNote:"你的補充",
+source:"推薦由心情對應類型的規則與 TMDB 影視資料產生。"
 },
 en:{
 navMood:"Mood Match",navFeatures:"Explore",navQuiz:"Character Quiz",
@@ -147,100 +370,368 @@ kindLabel:"What would you like to watch?",
 goalLabel:"How would you like to feel afterwards?",
 extraLabel:"Anything else to tell us? (Optional)",
 recommend:"Find a story for me ↗",
-prototypeNote:"Prototype: recommendations are sample content. AI and live movie data are not connected yet.",
+prototypeNote:"Recommendations combine mood-based rules with TMDB data. They are not AI-generated personal judgments.",
 featuresTitle:"More than finding a film. It's discovery.",
 featuresSub:"Start with your mood and make your next watch more intentional.",
-f1Title:"Mood Match",f1Text:"Find a title based on your mood and viewing intention.",
-f2Title:"Your Next Watch",f2Text:"Explore related stories, matching feelings and different perspectives.",
-f3Title:"Character Quiz",f3Text:"Discover which character traits feel most like you.",
+f1Title:"Mood Match",
+f1Text:"Find a title based on your mood and viewing intention.",
+f2Title:"Your Next Watch",
+f2Text:"Explore related stories, matching feelings and different perspectives.",
+f3Title:"Character Quiz",
+f3Text:"Discover which character traits feel most like you.",
 quizTitle:"Which screen character are you?",
 quizText:"Answer a few light questions and discover your story-character type. The quiz is still in development.",
-quizButton:"Coming soon",footer:"A story for the way you feel."
+quizButton:"Coming soon",
+footer:"A story for the way you feel.",
+kindAll:"Movie or TV",kindMovie:"Movie",kindTV:"TV series",
+gRelax:"Relax",gLaugh:"Have a laugh",
+gUnderstood:"Feel understood",gMoved:"Feel moved",
+gSurprise:"Get surprised",gThink:"Reflect",
+extraPlaceholder:"e.g. A light-hearted story with memorable characters…",
+choose:"Choose at least one mood first.",
+loading:"Searching the TMDB catalogue for your next story…",
+best:"YOUR BEST MATCH",
+related:"THREE SIMILAR STORIES",
+pick:"A MOODFRAME PICK",
+rating:"TMDB rating",
+intention:"Viewing intention",
+noResults:"No matching titles found. Try selecting different moods.",
+noSimilar:"No similar titles were found this time.",
+noOverview:"No description available.",
+failed:"We couldn't load recommendations. Please try again in a moment.",
+yourNote:"Your note",
+source:"Recommendations use mood-to-genre rules and TMDB catalogue data."
 }
 };
 
-function renderMoodButtons(){
- document.querySelectorAll(".chip").forEach(btn=>{
-  const mood=btn.dataset.mood;
-  btn.textContent=moodIcons[mood]+" "+(english?btn.dataset.en:mood);
- });
+const moodGenres={
+movie:{
+"開心":[35],"難過":[18],"疲憊":[16,10751],
+"焦慮":[9648,53],"無聊":[12,28],"平靜":[99,18],
+"懷舊":[10749,10751],"迷惘":[18,14],
+"孤單":[18,35],"充滿希望":[10751,12]
+},
+tv:{
+"開心":[35],"難過":[18],"疲憊":[16,10751],
+"焦慮":[9648,80],"無聊":[10759,10765],
+"平靜":[99,18],"懷舊":[18,10766],
+"迷惘":[18,10765],"孤單":[18,35],
+"充滿希望":[10751,10759]
+}
+};
+
+const goalGenres={
+relax:{movie:35,tv:35},
+laugh:{movie:35,tv:35},
+understood:{movie:18,tv:18},
+moved:{movie:18,tv:18},
+surprise:{movie:12,tv:10759},
+think:{movie:9648,tv:9648}
+};
+
+const goalNames={
+relax:"gRelax",laugh:"gLaugh",
+understood:"gUnderstood",moved:"gMoved",
+surprise:"gSurprise",think:"gThink"
+};
+
+function tr(key){
+  return text[english?"en":"zh"][key]||key;
 }
 
-document.querySelectorAll(".chip").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  const mood=btn.dataset.mood;
-  const index=selectedMoods.indexOf(mood);
+function esc(s){
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
 
-  if(index===-1){
-   selectedMoods.push(mood);
-   btn.setAttribute("aria-pressed","true");
-  }else{
-   selectedMoods.splice(index,1);
-   btn.setAttribute("aria-pressed","false");
+function setLanguage(){
+  document.documentElement.lang=english?"en":"zh-Hant";
+  document.getElementById("langBtn").textContent=english?"中文":"EN";
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v=tr(el.dataset.i18n);
+    if(v)el.innerHTML=v;
+  });
+
+  document.querySelectorAll(".chip").forEach(b=>{
+    b.textContent=icons[b.dataset.mood]+" "+
+      (english?b.dataset.en:b.dataset.mood);
+  });
+
+  const k=document.getElementById("kind");
+  k.options[0].text=tr("kindAll");
+  k.options[1].text=tr("kindMovie");
+  k.options[2].text=tr("kindTV");
+
+  const g=document.getElementById("goal");
+  [...g.options].forEach(o=>{
+    o.text=tr(goalNames[o.value]);
+  });
+
+  document.getElementById("extra").placeholder=tr("extraPlaceholder");
+}
+
+function showMessage(msg){
+  const r=document.getElementById("result");
+  r.style.display="block";
+  r.innerHTML=`<p>${esc(msg)}</p>`;
+  r.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+async function api(path){
+  const res=await fetch(API+path);
+  let data;
+
+  try{
+    data=await res.json();
+  }catch{
+    throw new Error("API response was not valid JSON");
   }
 
-  document.getElementById("result").style.display="none";
- });
-});
+  if(!res.ok)throw new Error(data.error||`HTTP ${res.status}`);
+  return data;
+}
 
-document.getElementById("recommendBtn").addEventListener("click",()=>{
- const result=document.getElementById("result");
+function rating(x){
+  return Number(x.vote_average||0);
+}
 
- if(selectedMoods.length===0){
+function year(x){
+  const d=x.release_date||"";
+  return d.slice(0,4)||(english?"Year unknown":"年份未提供");
+}
+
+function kindName(x){
+  return x.media_type==="tv"
+    ?(english?"TV series":"影集")
+    :(english?"Movie":"電影");
+}
+
+function goalName(v){
+  return tr(goalNames[v]);
+}
+
+async function discover(type,genre){
+  const d=await api(`/discover?type=${type}&genre=${genre}`);
+
+  return (d.results||[]).filter(x=>
+    x&&x.id&&x.poster_path&&x.overview&&rating(x)>0
+  );
+}
+
+async function candidatesFor(type,moods,goal){
+  const ids=[
+    goalGenres[goal][type],
+    ...moods.flatMap(m=>moodGenres[type][m]||[])
+  ];
+
+  const unique=[...new Set(ids)].slice(0,6);
+
+  const lists=await Promise.all(
+    unique.map(id=>discover(type,id))
+  );
+
+  const map=new Map();
+
+  lists.forEach((list,i)=>{
+    list.forEach(x=>{
+      const key=type+"-"+x.id;
+      const old=map.get(key);
+      const score=(old?old._match:0)+(i===0?2:1);
+
+      if(!old||score>old._match){
+        map.set(key,{...x,_match:score});
+      }
+    });
+  });
+
+  return [...map.values()];
+}
+
+function relatedCard(x,i){
+  const title=esc(x.title||"Untitled");
+  const poster=x.poster_path?IMG+x.poster_path:"";
+
+  return `
+  <article class="movie-card">
+    ${poster
+      ?`<img src="${poster}" alt="${title} poster" loading="lazy">`
+      :`<div class="poster-placeholder"></div>`}
+    <h4>${i}. ${title}</h4>
+    <p>${kindName(x)} · ${year(x)}</p>
+    <p>${tr("rating")}: ${rating(x).toFixed(1)}/10</p>
+    <p>${esc(x.overview||tr("noOverview"))}</p>
+  </article>`;
+}
+
+async function recommend(){
+  if(!selectedMoods.length){
+    showMessage(tr("choose"));
+    return;
+  }
+
+  const btn=document.getElementById("recommendBtn");
+  const result=document.getElementById("result");
+
+  const chosenKind=document.getElementById("kind").value;
+  const goal=document.getElementById("goal").value;
+  const extra=document.getElementById("extra").value.trim();
+
+  const types=chosenKind==="all"?["movie","tv"]:[chosenKind];
+
+  btn.disabled=true;
+  btn.textContent=english?"Finding your story…":"正在尋找適合你的故事…";
+
   result.style.display="block";
-  result.innerHTML=english
-   ?"<strong>Choose at least one mood first.</strong><p>Select one or more feelings above to continue.</p>"
-   :"<strong>先選擇至少一個心情吧！</strong><p>你可以選擇一種或多種心情，再來看看推薦結果。</p>";
-  return;
- }
+  result.innerHTML=`<p class="result-status">${tr("loading")}</p>`;
 
- const goal=document.getElementById("goal").value;
- const kind=document.getElementById("kind").value;
- const extra=document.getElementById("extra").value.trim();
+  try{
+    const pools=await Promise.all(
+      types.map(type=>candidatesFor(type,selectedMoods,goal))
+    );
 
- const moodText=selectedMoods.join("、");
- const moodEnglish=selectedMoods.map(mood=>{
-  const btn=document.querySelector(`.chip[data-mood="${mood}"]`);
-  return btn.dataset.en;
- }).join(", ");
+    const map=new Map();
 
- result.style.display="block";
+    pools.flat().forEach(x=>{
+      const k=x.media_type+"-"+x.id;
 
- result.innerHTML=english
- ?`<div class="eyebrow">YOUR MOOD SNAPSHOT</div>
-   <h3>A story for how you're feeling.</h3>
-   <p><b>Your moods:</b> ${moodEnglish}</p>
-   <p><b>Format:</b> ${kind} &nbsp; <b>Viewing intention:</b> ${goal}</p>
-   <p><b>Your note:</b> ${extra||"No extra note"}</p>
-   <p>This is a prototype interaction. A real AI recommendation will be connected in a later development stage.</p>`
- :`<div class="eyebrow">YOUR MOOD SNAPSHOT</div>
-   <h3>為「${moodText}」的此刻，找一個故事。</h3>
-   <p><b>想看的形式：</b>${kind}　<b>觀影期待：</b>${goal}</p>
-   <p><b>補充描述：</b>${extra||"尚未補充"}</p>
-   <p>這是原型互動示範；真正的 AI 影視推薦將在後續開發階段串接。</p>`;
+      if(!map.has(k)||x._match>map.get(k)._match){
+        map.set(k,x);
+      }
+    });
 
- result.scrollIntoView({behavior:"smooth",block:"nearest"});
+    const all=[...map.values()];
+
+    if(!all.length)throw new Error("NO_MATCH");
+
+    all.sort((a,b)=>
+      (b._match-a._match)||(rating(b)-rating(a))
+    );
+
+    const bestGroup=all
+      .filter(x=>x._match===all[0]._match)
+      .slice(0,5);
+
+    const best=bestGroup[
+      Math.floor(Math.random()*bestGroup.length)
+    ];
+
+    const sim=await api(
+      `/similar?type=${best.media_type}&id=${best.id}`
+    );
+
+    const similar=(sim.results||[])
+      .filter(x=>x&&x.id!==best.id&&x.poster_path)
+      .slice(0,3);
+
+    const moodLabel=selectedMoods.map(m=>
+      english
+        ?document.querySelector(`.chip[data-mood="${m}"]`).dataset.en
+        :m
+    ).join(english?", ":"、");
+
+    const title=esc(best.title||"Untitled");
+    const poster=best.poster_path?IMG+best.poster_path:"";
+
+    result.innerHTML=`
+      <div class="eyebrow">${tr("best")}</div>
+      <div class="meta">
+        ${esc(moodLabel)} · ${kindName(best)} · ${year(best)}
+      </div>
+
+      <article class="best-card">
+        ${poster
+          ?`<img src="${poster}" alt="${title} poster">`
+          :`<div class="poster-placeholder"></div>`}
+
+        <div>
+          <div class="eyebrow">${tr("pick")}</div>
+          <h3>${title}</h3>
+          <div class="meta">
+            ${tr("rating")}: ${rating(best).toFixed(1)}/10
+          </div>
+          <p>${esc(best.overview||tr("noOverview"))}</p>
+          <p class="meta">
+            ${tr("intention")}: ${esc(goalName(goal))}
+          </p>
+          ${extra
+            ?`<p class="meta">${tr("yourNote")}: ${esc(extra)}</p>`
+            :""}
+        </div>
+      </article>
+
+      <div class="related-title">${tr("related")}</div>
+
+      <div class="related-grid">
+        ${similar.length
+          ?similar.map(relatedCard).join("")
+          :`<p>${tr("noSimilar")}</p>`}
+      </div>
+
+      <p class="result-status">${tr("source")}</p>
+    `;
+
+  }catch(err){
+    showMessage(
+      err.message==="NO_MATCH"
+        ?tr("noResults")
+        :`${tr("failed")} (${err.message})`
+    );
+  }finally{
+    btn.disabled=false;
+    btn.textContent=tr("recommend");
+  }
+
+  result.scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+}
+
+document.querySelectorAll(".chip").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const m=b.dataset.mood;
+    const i=selectedMoods.indexOf(m);
+
+    if(i<0){
+      selectedMoods.push(m);
+      b.setAttribute("aria-pressed","true");
+    }else{
+      selectedMoods.splice(i,1);
+      b.setAttribute("aria-pressed","false");
+    }
+
+    document.getElementById("result").style.display="none";
+  });
 });
 
-document.getElementById("langBtn").addEventListener("click",()=>{
- english=!english;
- document.documentElement.lang=english?"en":"zh-Hant";
- document.getElementById("langBtn").textContent=english?"中文":"EN";
+document.getElementById("recommendBtn")
+  .addEventListener("click",recommend);
 
- document.querySelectorAll("[data-i18n]").forEach(el=>{
-  const key=el.dataset.i18n;
-  const translation=copy[english?"en":"zh"][key];
-  if(translation)el.innerHTML=translation;
- });
+document.getElementById("heroButton")
+  .addEventListener("click",()=>{
+    document.getElementById("mood")
+      .scrollIntoView({behavior:"smooth"});
+  });
 
- renderMoodButtons();
-});
+document.getElementById("langBtn")
+  .addEventListener("click",()=>{
+    english=!english;
+    setLanguage();
+  });
 
-document.getElementById("quizBtn").addEventListener("click",()=>{
- alert(english
-  ?"The character quiz is planned for a future version."
-  :"角色測驗功能正在規劃中，敬請期待！");
-});
+document.getElementById("quizBtn")
+  .addEventListener("click",()=>{
+    alert(
+      english
+        ?"The character quiz is planned for a future version."
+        :"角色測驗功能正在規劃中，敬請期待！"
+    );
+  });
+
+setLanguage();
 </script>
 </body>
 </html>
