@@ -335,7 +335,7 @@ textarea{
 
 .grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(2,1fr);
   gap:18px;
 }
 
@@ -360,26 +360,6 @@ textarea{
 .tile p{
   font-size:13px;
   color:var(--muted);
-}
-
-.quizbox{
-  display:flex;
-  justify-content:space-between;
-  gap:24px;
-  align-items:center;
-  background:var(--ink);
-  color:var(--ivory);
-  padding:35px;
-}
-
-.quizbox p{
-  color:#d9cdbd;
-  max-width:550px;
-}
-
-.quizbox .primary{
-  background:var(--ivory);
-  color:var(--ink);
 }
 
 footer{
@@ -409,7 +389,6 @@ footer{
   }
   .poster-art{min-height:260px}
   .grid{grid-template-columns:1fr}
-  .quizbox{display:block}
   .section-head{display:block}
   footer{display:block}
   .best-card{
@@ -441,7 +420,6 @@ footer{
   <nav>
     <a href="#mood" data-i18n="navMood">心情推薦</a>
     <a href="#features" data-i18n="navFeatures">探索功能</a>
-    <a href="#quiz" data-i18n="navQuiz">角色測驗</a>
     <button class="lang" id="langBtn" type="button">EN</button>
   </nav>
 </header>
@@ -558,25 +536,6 @@ footer{
       <h3 data-i18n="f2Title">Your Next Watch</h3>
       <p data-i18n="f2Text">從主推薦延伸到相似故事、相同感受與不同風格。</p>
     </article>
-    <article class="tile">
-      <div class="num">03 — PLAY</div>
-      <h3 data-i18n="f3Title">Character Quiz</h3>
-      <p data-i18n="f3Text">透過趣味問答，探索你與影視角色的相似特質。</p>
-    </article>
-  </div>
-</section>
-
-<section id="quiz">
-  <div class="quizbox">
-    <div>
-      <div class="eyebrow" style="color:#d6a58e">A LITTLE SELF-DISCOVERY</div>
-      <h2 data-i18n="quizTitle">你是哪一種影視角色？</h2>
-      <p data-i18n="quizText">
-        用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。
-        測驗功能目前仍在規劃中。
-      </p>
-    </div>
-    <button class="primary" id="quizBtn" type="button" data-i18n="quizButton">即將推出</button>
   </div>
 </section>
 
@@ -610,7 +569,7 @@ const icons={
 
 const text={
 zh:{
-navMood:"心情推薦",navFeatures:"探索功能",navQuiz:"角色測驗",
+navMood:"心情推薦",navFeatures:"探索功能",
 heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",
 heroTitle:"讓心情，<br>帶你找到下一個故事。",
 heroText:"有時候，我們不是不知道要看什麼，而是不知道現在適合看什麼。從此刻的感受出發，找到一部剛剛好的電影或影集。",
@@ -629,11 +588,6 @@ f1Title:"Mood Match",
 f1Text:"用心情與觀影期待找到符合當下需求的作品。",
 f2Title:"Your Next Watch",
 f2Text:"從主推薦延伸到相似故事、相同感受與不同風格。",
-f3Title:"Character Quiz",
-f3Text:"透過趣味問答，探索你與影視角色的相似特質。",
-quizTitle:"你是哪一種影視角色？",
-quizText:"用幾道輕鬆的小問題，探索你在故事裡可能是哪一種角色。測驗功能目前仍在規劃中。",
-quizButton:"即將推出",
 footer:"A story for the way you feel.",
 kindAll:"電影或影集都可以",
 kindMovie:"電影",kindTV:"影集",
@@ -664,7 +618,7 @@ yourNote:"你的補充",
 source:"推薦由心情對應類型的規則與 TMDB 影視資料產生。"
 },
 en:{
-navMood:"Mood Match",navFeatures:"Explore",navQuiz:"Character Quiz",
+navMood:"Mood Match",navFeatures:"Explore",
 heroEyebrow:"A DIFFERENT WAY TO FIND YOUR NEXT WATCH",
 heroTitle:"Let your mood<br>lead you to a story.",
 heroText:"Sometimes, the question isn't what to watch, but what feels right to watch now. Start with how you feel and find a film or series for this moment.",
@@ -683,11 +637,6 @@ f1Title:"Mood Match",
 f1Text:"Find a title based on your mood and viewing intention.",
 f2Title:"Your Next Watch",
 f2Text:"Explore related stories, matching feelings and different perspectives.",
-f3Title:"Character Quiz",
-f3Text:"Discover which character traits feel most like you.",
-quizTitle:"Which screen character are you?",
-quizText:"Answer a few light questions and discover your story-character type. The quiz is still in development.",
-quizButton:"Coming soon",
 footer:"A story for the way you feel.",
 kindAll:"Movie or TV",
 kindMovie:"Movie",
@@ -1138,15 +1087,6 @@ document.getElementById("langBtn")
   .addEventListener("click",()=>{
     english=!english;
     setLanguage();
-  });
-
-document.getElementById("quizBtn")
-  .addEventListener("click",()=>{
-    alert(
-      english
-        ?"The character quiz is planned for a future version."
-        :"角色測驗功能正在規劃中，敬請期待！"
-    );
   });
 
 setLanguage();
