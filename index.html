@@ -501,6 +501,17 @@ footer{
       <option value="tv">影集</option>
     </select>
 
+    <label for="decade" data-i18n="decadeLabel">想看哪個年代的作品？</label>
+    <select id="decade">
+      <option value="all">不限年份（新片優先）</option>
+      <option value="2020">2020年代</option>
+      <option value="2010">2010年代</option>
+      <option value="2000">2000年代</option>
+      <option value="1990">1990年代</option>
+      <option value="1980">1980年代</option>
+      <option value="before1980">1970年代及以前</option>
+    </select>
+
     <label for="goal" data-i18n="goalLabel">希望看完後有什麼感受？</label>
     <select id="goal">
       <option value="relax">放鬆一下</option>
@@ -607,6 +618,7 @@ heroButton:"從心情開始探索 ↗",
 moodTitle:"你現在的心情是？",
 moodSub:"選擇最接近現在的感受，可以複選，也可以補充你想看的故事類型。",
 kindLabel:"今天想看什麼？",
+decadeLabel:"想看哪個年代的作品？",
 goalLabel:"希望看完後有什麼感受？",
 extraLabel:"還有什麼想告訴我們的嗎？（選填）",
 recommend:"幫我找一部作品 ↗",
@@ -625,6 +637,13 @@ quizButton:"即將推出",
 footer:"A story for the way you feel.",
 kindAll:"電影或影集都可以",
 kindMovie:"電影",kindTV:"影集",
+decadeAll:"不限年份（新片優先）",
+decade2020:"2020年代",
+decade2010:"2010年代",
+decade2000:"2000年代",
+decade1990:"1990年代",
+decade1980:"1980年代",
+decadeBefore1980:"1970年代及以前",
 gRelax:"放鬆一下",gLaugh:"開懷大笑",
 gUnderstood:"感覺被理解",gMoved:"感動一下",
 gSurprise:"獲得刺激與驚喜",gThink:"想一些事情",
@@ -637,6 +656,7 @@ pick:"MOODFRAME 為你選出",
 rating:"TMDB 評分",
 intention:"觀影期待",
 noResults:"暫時找不到符合條件的作品，請試試其他心情。",
+noDecadeResults:"這個年代暫時找不到符合條件的作品，試試不限年份或其他年代吧！",
 noSimilar:"這次暫時沒有找到相似作品。",
 noOverview:"暫無作品簡介。",
 failed:"目前無法取得推薦結果，請稍後再試。",
@@ -652,6 +672,7 @@ heroButton:"Explore by mood ↗",
 moodTitle:"How are you feeling?",
 moodSub:"Choose one or more feelings closest to yours, then tell us what kind of story you want.",
 kindLabel:"What would you like to watch?",
+decadeLabel:"Which decade would you like to explore?",
 goalLabel:"How would you like to feel afterwards?",
 extraLabel:"Anything else to tell us? (Optional)",
 recommend:"Find a story for me ↗",
@@ -669,7 +690,15 @@ quizText:"Answer a few light questions and discover your story-character type. T
 quizButton:"Coming soon",
 footer:"A story for the way you feel.",
 kindAll:"Movie or TV",
-kindMovie:"Movie",kindTV:"TV series",
+kindMovie:"Movie",
+kindTV:"TV series",
+decadeAll:"Any year (newer titles first)",
+decade2020:"2020s",
+decade2010:"2010s",
+decade2000:"2000s",
+decade1990:"1990s",
+decade1980:"1980s",
+decadeBefore1980:"1970s and earlier",
 gRelax:"Relax",gLaugh:"Have a laugh",
 gUnderstood:"Feel understood",gMoved:"Feel moved",
 gSurprise:"Get surprised",gThink:"Reflect",
@@ -682,6 +711,7 @@ pick:"A MOODFRAME PICK",
 rating:"TMDB rating",
 intention:"Viewing intention",
 noResults:"No matching titles found. Try selecting different moods.",
+noDecadeResults:"No titles found in this decade. Try another decade or select any year.",
 noSimilar:"No similar titles were found this time.",
 noOverview:"No description available.",
 failed:"We couldn't load recommendations. Please try again in a moment.",
@@ -721,6 +751,16 @@ understood:"gUnderstood",moved:"gMoved",
 surprise:"gSurprise",think:"gThink"
 };
 
+/* 年代選項對應的年份範圍 */
+const decadeRanges={
+  "2020":{start:2020,end:2029},
+  "2010":{start:2010,end:2019},
+  "2000":{start:2000,end:2009},
+  "1990":{start:1990,end:1999},
+  "1980":{start:1980,end:1989},
+  "before1980":{start:0,end:1979}
+};
+
 function tr(key){
   return text[english?"en":"zh"][key]||key;
 }
@@ -750,6 +790,15 @@ function setLanguage(){
   k.options[0].text=tr("kindAll");
   k.options[1].text=tr("kindMovie");
   k.options[2].text=tr("kindTV");
+
+  const decade=document.getElementById("decade");
+  decade.options[0].text=tr("decadeAll");
+  decade.options[1].text=tr("decade2020");
+  decade.options[2].text=tr("decade2010");
+  decade.options[3].text=tr("decade2000");
+  decade.options[4].text=tr("decade1990");
+  decade.options[5].text=tr("decade1980");
+  decade.options[6].text=tr("decadeBefore1980");
 
   const g=document.getElementById("goal");
   [...g.options].forEach(o=>{
@@ -805,6 +854,25 @@ function releaseTime(x){
   const time=Date.parse(date);
 
   return Number.isNaN(time)?0:time;
+}
+
+function yearNumber(x){
+  const date=releaseDate(x);
+  const value=parseInt(date.slice(0,4),10);
+
+  return Number.isFinite(value)?value:null;
+}
+
+/* 判斷作品是否符合使用者選擇的年代 */
+function matchesDecade(x,decade){
+  if(decade==="all")return true;
+
+  const range=decadeRanges[decade];
+  const y=yearNumber(x);
+
+  if(!range||y===null)return false;
+
+  return y>=range.start&&y<=range.end;
 }
 
 /* 不限制年份，只提供年份顯示 */
@@ -892,6 +960,7 @@ async function recommend(){
   const result=document.getElementById("result");
 
   const chosenKind=document.getElementById("kind").value;
+  const chosenDecade=document.getElementById("decade").value;
   const goal=document.getElementById("goal").value;
   const extra=document.getElementById("extra").value.trim();
 
@@ -918,16 +987,24 @@ async function recommend(){
       }
     });
 
-    const all=[...map.values()];
+    /* 依照使用者選擇的年代篩選主推薦候選作品 */
+    const all=[...map.values()]
+      .filter(x=>matchesDecade(x,chosenDecade));
 
-    if(!all.length)throw new Error("NO_MATCH");
+    if(!all.length){
+      if(chosenDecade!=="all"){
+        showMessage(tr("noDecadeResults"));
+        return;
+      }
+
+      throw new Error("NO_MATCH");
+    }
 
     /*
       排序原則：
       第一順位：心情／觀影期待符合程度
       第二順位：上映日期，新片優先
       第三順位：TMDB 評分
-      不限制作品年份，舊作品仍然有機會被推薦。
     */
     all.sort((a,b)=>
       (b._match-a._match)||
@@ -935,7 +1012,6 @@ async function recommend(){
       (rating(b)-rating(a))
     );
 
-    /* 直接選排序第一名，避免隨機抽到較舊作品 */
     const best=all[0];
 
     const sim=await api(
@@ -946,8 +1022,9 @@ async function recommend(){
       相似作品：
       1. 排除主推薦本身
       2. 排除沒有海報或沒有評分的作品
-      3. 新上映的作品優先
-      4. 同年份時以評分作為排序參考
+      3. 套用相同年代篩選
+      4. 新上映的作品優先
+      5. 同年份時以評分作為排序參考
     */
     const similar=(sim.results||[])
       .filter(x=>
@@ -960,6 +1037,7 @@ async function recommend(){
         ...x,
         media_type:x.media_type||best.media_type
       }))
+      .filter(x=>matchesDecade(x,chosenDecade))
       .sort((a,b)=>
         (releaseTime(b)-releaseTime(a))||
         (rating(b)-rating(a))
