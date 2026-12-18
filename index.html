@@ -560,7 +560,8 @@ const IMG="https://image.tmdb.org/t/p/w500";
 
 let selectedMoods=[];
 let english=false;
-
+let lastRecommendation=null;
+  
 const icons={
   "開心":"☀","難過":"☁","疲憊":"◒","焦慮":"〰",
   "無聊":"✳","平靜":"○","懷舊":"⌁","迷惘":"✧",
@@ -912,7 +913,14 @@ async function recommend(){
   const chosenDecade=document.getElementById("decade").value;
   const goal=document.getElementById("goal").value;
   const extra=document.getElementById("extra").value.trim();
-
+lastRecommendation={
+  moods:[...selectedMoods],
+  kind:chosenKind,
+  decade:chosenDecade,
+  goal,
+  extra
+};
+  
   const types=chosenKind==="all"?["movie","tv"]:[chosenKind];
 
   btn.disabled=true;
@@ -1087,8 +1095,14 @@ document.getElementById("langBtn")
   .addEventListener("click",()=>{
     english=!english;
     setLanguage();
-  });
 
+    if(
+      lastRecommendation &&
+      document.getElementById("result").style.display!=="none"
+    ){
+      recommend();
+    }
+  });
 setLanguage();
 </script>
 </body>
