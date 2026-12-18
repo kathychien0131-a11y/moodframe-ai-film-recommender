@@ -561,7 +561,7 @@ const IMG="https://image.tmdb.org/t/p/w500";
 let selectedMoods=[];
 let english=false;
 let lastRecommendation=null;
-  
+
 const icons={
   "開心":"☀","難過":"☁","疲憊":"◒","焦慮":"〰",
   "無聊":"✳","平靜":"○","懷舊":"⌁","迷惘":"✧",
@@ -795,17 +795,6 @@ function releaseDate(x){
   return x.release_date||x.first_air_date||"";
 }
 
-/* 日期轉換成時間數值，方便由新到舊排序 */
-function releaseTime(x){
-  const date=releaseDate(x);
-
-  if(!date)return 0;
-
-  const time=Date.parse(date);
-
-  return Number.isNaN(time)?0:time;
-}
-
 function yearNumber(x){
   const date=releaseDate(x);
   const value=parseInt(date.slice(0,4),10);
@@ -913,14 +902,15 @@ async function recommend(){
   const chosenDecade=document.getElementById("decade").value;
   const goal=document.getElementById("goal").value;
   const extra=document.getElementById("extra").value.trim();
-lastRecommendation={
-  moods:[...selectedMoods],
-  kind:chosenKind,
-  decade:chosenDecade,
-  goal,
-  extra
-};
-  
+
+  lastRecommendation={
+    moods:[...selectedMoods],
+    kind:chosenKind,
+    decade:chosenDecade,
+    goal,
+    extra
+  };
+
   const types=chosenKind==="all"?["movie","tv"]:[chosenKind];
 
   btn.disabled=true;
@@ -958,14 +948,15 @@ lastRecommendation={
     }
 
     /*
-      排序原則：
+      主推薦排序原則：
       第一順位：心情／觀影期待符合程度
       第二順位：上映日期，新片優先
       第三順位：TMDB 評分
     */
     all.sort((a,b)=>
       (b._match-a._match)||
-      (releaseTime(b)-releaseTime(a))||
+      (Date.parse(releaseDate(b)||"")||0)-
+      (Date.parse(releaseDate(a)||"")||0)||
       (rating(b)-rating(a))
     );
 
@@ -980,8 +971,8 @@ lastRecommendation={
       1. 排除主推薦本身
       2. 排除沒有海報或沒有評分的作品
       3. 套用相同年代篩選
-      4. 新上映的作品優先
-      5. 同年份時以評分作為排序參考
+      4. 保留 TMDB 原本的相似度排序
+      5. 顯示前三部
     */
     const similar=(sim.results||[])
       .filter(x=>
@@ -995,10 +986,6 @@ lastRecommendation={
         media_type:x.media_type||best.media_type
       }))
       .filter(x=>matchesDecade(x,chosenDecade))
-      .sort((a,b)=>
-        (releaseTime(b)-releaseTime(a))||
-        (rating(b)-rating(a))
-      )
       .slice(0,3);
 
     const moodLabel=selectedMoods.map(m=>
@@ -1103,6 +1090,7 @@ document.getElementById("langBtn")
       recommend();
     }
   });
+
 setLanguage();
 </script>
 </body>
