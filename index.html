@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="MOODFRAME — Find a story for the way you feel.">
 <title>MOODFRAME — Your feelings, framed in stories.</title>
+
 <style>
 :root {
   --ivory:#F4F0E8;
@@ -15,131 +16,411 @@
   --paper:#FFFDFA;
   --muted:#786E65;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
-  margin:0;background:var(--ivory);color:var(--ink);
-  font-family:Arial,"Noto Sans TC",sans-serif;line-height:1.6
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:Arial,"Noto Sans TC",sans-serif;
+  line-height:1.6;
 }
+
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.wrap{max-width:1120px;margin:auto;padding:0 28px}
+
+.wrap{
+  max-width:1120px;
+  margin:auto;
+  padding:0 28px;
+}
+
 header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:24px 0;border-bottom:1px solid var(--sand)
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:24px 0;
+  border-bottom:1px solid var(--sand);
 }
-.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;font-weight:bold}
-.tag{font-size:10px;color:var(--muted);letter-spacing:2px}
-nav{display:flex;gap:24px;align-items:center}
-nav a{color:var(--ink);text-decoration:none;font-size:13px}
+
+.logo{
+  font-family:Georgia,serif;
+  font-size:25px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.tag{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+nav{
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+
+nav a{
+  color:var(--ink);
+  text-decoration:none;
+  font-size:13px;
+}
+
 nav a:hover{color:var(--terra)}
+
 .lang{
-  border:1px solid var(--sand);background:transparent;
-  border-radius:30px;padding:7px 14px;color:var(--ink)
+  border:1px solid var(--sand);
+  background:transparent;
+  border-radius:30px;
+  padding:7px 14px;
+  color:var(--ink);
 }
+
 .hero{
-  padding:88px 0 78px;display:grid;
-  grid-template-columns:1.2fr .8fr;gap:50px;align-items:center
+  padding:88px 0 78px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:50px;
+  align-items:center;
 }
-.eyebrow{color:var(--terra);font-size:11px;letter-spacing:2.5px;font-weight:bold}
-h1,h2,h3{font-family:Georgia,"Noto Serif TC",serif;font-weight:500;line-height:1.15}
-h1{font-size:clamp(46px,7vw,76px);margin:18px 0}
-.hero p{color:var(--muted);max-width:490px;font-size:16px}
+
+.eyebrow{
+  color:var(--terra);
+  font-size:11px;
+  letter-spacing:2.5px;
+  font-weight:bold;
+}
+
+h1,h2,h3{
+  font-family:Georgia,"Noto Serif TC",serif;
+  font-weight:500;
+  line-height:1.15;
+}
+
+h1{
+  font-size:clamp(46px,7vw,76px);
+  margin:18px 0;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:490px;
+  font-size:16px;
+}
+
 .primary{
-  background:var(--terra);color:white;border:0;border-radius:3px;
-  padding:13px 22px;margin-top:18px
+  background:var(--terra);
+  color:white;
+  border:0;
+  border-radius:3px;
+  padding:13px 22px;
+  margin-top:18px;
 }
+
 .primary:hover{filter:brightness(.92)}
-button:disabled{opacity:.6;cursor:wait}
+
+button:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+
 .poster-art{
-  min-height:370px;background:linear-gradient(145deg,#b98b73,#d9cdbd 55%,#7d8170);
-  position:relative;overflow:hidden;display:flex;align-items:end;padding:25px
+  min-height:370px;
+  background:linear-gradient(145deg,#b98b73,#d9cdbd 55%,#7d8170);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:end;
+  padding:25px;
 }
+
 .poster-art:before,.poster-art:after{
-  content:"";position:absolute;border:1px solid rgba(255,255,255,.55);
-  transform:rotate(12deg)
+  content:"";
+  position:absolute;
+  border:1px solid rgba(255,255,255,.55);
+  transform:rotate(12deg);
 }
-.poster-art:before{width:210px;height:290px;top:30px;left:50px}
-.poster-art:after{width:170px;height:250px;top:70px;left:100px}
-.poster-caption{position:relative;color:white;z-index:1;text-shadow:0 1px 5px #555}
+
+.poster-art:before{
+  width:210px;
+  height:290px;
+  top:30px;
+  left:50px;
+}
+
+.poster-art:after{
+  width:170px;
+  height:250px;
+  top:70px;
+  left:100px;
+}
+
+.poster-caption{
+  position:relative;
+  color:white;
+  z-index:1;
+  text-shadow:0 1px 5px #555;
+}
+
 .poster-caption small{letter-spacing:3px}
-section{padding:65px 0;border-top:1px solid var(--sand)}
+
+section{
+  padding:65px 0;
+  border-top:1px solid var(--sand);
+}
+
 .section-head{
-  display:flex;justify-content:space-between;gap:20px;
-  align-items:end;margin-bottom:28px
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:end;
+  margin-bottom:28px;
 }
-h2{font-size:clamp(30px,4vw,43px);margin:9px 0}
-.sub{color:var(--muted);max-width:530px;font-size:14px}
-.panel{background:var(--paper);border:1px solid var(--sand);padding:28px;border-radius:5px}
-.moods{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 25px}
+
+h2{
+  font-size:clamp(30px,4vw,43px);
+  margin:9px 0;
+}
+
+.sub{
+  color:var(--muted);
+  max-width:530px;
+  font-size:14px;
+}
+
+.panel{
+  background:var(--paper);
+  border:1px solid var(--sand);
+  padding:28px;
+  border-radius:5px;
+}
+
+.moods{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:18px 0 25px;
+}
+
 .chip{
-  border:1px solid var(--sand);background:transparent;border-radius:30px;
-  padding:9px 16px;color:var(--ink);transition:background .2s,color .2s
+  border:1px solid var(--sand);
+  background:transparent;
+  border-radius:30px;
+  padding:9px 16px;
+  color:var(--ink);
+  transition:background .2s,color .2s;
 }
-.chip[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
-label{display:block;font-size:13px;font-weight:bold;margin:18px 0 8px}
+
+.chip[aria-pressed="true"]{
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:18px 0 8px;
+}
+
 select,textarea{
-  width:100%;border:1px solid var(--sand);background:white;
-  border-radius:3px;padding:12px;color:var(--ink)
+  width:100%;
+  border:1px solid var(--sand);
+  background:white;
+  border-radius:3px;
+  padding:12px;
+  color:var(--ink);
 }
-textarea{min-height:90px;resize:vertical}
+
+textarea{
+  min-height:90px;
+  resize:vertical;
+}
+
 .result{
-  display:none;margin-top:22px;background:#f4f0e8;
-  padding:22px;border-left:3px solid var(--terra)
+  display:none;
+  margin-top:22px;
+  background:#f4f0e8;
+  padding:22px;
+  border-left:3px solid var(--terra);
 }
-.result h3{font-size:25px;margin:5px 0}
-.result p{margin:7px 0;color:var(--muted)}
-.result-status{color:var(--muted);font-size:14px;margin-top:10px}
+
+.result h3{
+  font-size:25px;
+  margin:5px 0;
+}
+
+.result p{
+  margin:7px 0;
+  color:var(--muted);
+}
+
+.result-status{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:10px;
+}
+
 .best-card{
-  display:grid;grid-template-columns:190px 1fr;gap:24px;
-  margin-top:18px;background:var(--paper);padding:18px;
-  border:1px solid var(--sand)
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:24px;
+  margin-top:18px;
+  background:var(--paper);
+  padding:18px;
+  border:1px solid var(--sand);
 }
+
 .best-card img{
-  width:100%;display:block;aspect-ratio:2/3;
-  object-fit:cover;background:var(--sand)
+  width:100%;
+  display:block;
+  aspect-ratio:2/3;
+  object-fit:cover;
+  background:var(--sand);
 }
-.best-card h3{font-size:29px;margin:6px 0}
-.meta{font-size:12px;color:var(--muted);letter-spacing:.4px}
-.related-title{margin:30px 0 14px;font-family:Georgia,serif;font-size:20px}
-.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.movie-card{background:var(--paper);border:1px solid var(--sand);padding:12px;min-width:0}
+
+.best-card h3{
+  font-size:29px;
+  margin:6px 0;
+}
+
+.meta{
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.4px;
+}
+
+.related-title{
+  margin:30px 0 14px;
+  font-family:Georgia,serif;
+  font-size:20px;
+}
+
+.related-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.movie-card{
+  background:var(--paper);
+  border:1px solid var(--sand);
+  padding:12px;
+  min-width:0;
+}
+
 .movie-card img,.poster-placeholder{
-  width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--sand);display:block
+  width:100%;
+  aspect-ratio:2/3;
+  object-fit:cover;
+  background:var(--sand);
+  display:block;
 }
-.movie-card h4{font-size:15px;margin:10px 0 4px}
-.movie-card p{font-size:12px;color:var(--muted);margin:4px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tile{background:var(--paper);border:1px solid var(--sand);padding:23px;min-height:170px}
-.tile .num{color:var(--terra);font-size:11px;letter-spacing:2px}
-.tile h3{font-size:22px;margin:12px 0 8px}
-.tile p{font-size:13px;color:var(--muted)}
+
+.movie-card h4{
+  font-size:15px;
+  margin:10px 0 4px;
+}
+
+.movie-card p{
+  font-size:12px;
+  color:var(--muted);
+  margin:4px 0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.tile{
+  background:var(--paper);
+  border:1px solid var(--sand);
+  padding:23px;
+  min-height:170px;
+}
+
+.tile .num{
+  color:var(--terra);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.tile h3{
+  font-size:22px;
+  margin:12px 0 8px;
+}
+
+.tile p{
+  font-size:13px;
+  color:var(--muted);
+}
+
 .quizbox{
-  display:flex;justify-content:space-between;gap:24px;
-  align-items:center;background:var(--ink);color:var(--ivory);padding:35px
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  align-items:center;
+  background:var(--ink);
+  color:var(--ivory);
+  padding:35px;
 }
-.quizbox p{color:#d9cdbd;max-width:550px}
-.quizbox .primary{background:var(--ivory);color:var(--ink)}
+
+.quizbox p{
+  color:#d9cdbd;
+  max-width:550px;
+}
+
+.quizbox .primary{
+  background:var(--ivory);
+  color:var(--ink);
+}
+
 footer{
-  padding:35px 0;color:var(--muted);font-size:12px;
-  display:flex;justify-content:space-between;gap:20px
+  padding:35px 0;
+  color:var(--muted);
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
 }
-.note,.tmdb-note{font-size:11px;color:var(--muted);margin-top:14px}
+
+.note,.tmdb-note{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:14px;
+}
+
 .tmdb-note{padding-bottom:30px}
+
 @media(max-width:760px){
   .wrap{padding:0 19px}
   nav{gap:12px}
   nav a{display:none}
-  .hero{grid-template-columns:1fr;padding:55px 0}
+  .hero{
+    grid-template-columns:1fr;
+    padding:55px 0;
+  }
   .poster-art{min-height:260px}
   .grid{grid-template-columns:1fr}
   .quizbox{display:block}
   .section-head{display:block}
   footer{display:block}
-  .best-card{grid-template-columns:115px 1fr;gap:14px;padding:12px}
+  .best-card{
+    grid-template-columns:115px 1fr;
+    gap:14px;
+    padding:12px;
+  }
   .best-card h3{font-size:21px}
-  .related-grid{grid-template-columns:repeat(2,1fr)}
+  .related-grid{grid-template-columns:1fr}
 }
+
 @media(max-width:420px){
   .panel{padding:18px}
   .related-grid{gap:10px}
@@ -166,6 +447,7 @@ footer{
 </header>
 
 <main>
+
 <section class="hero" style="border:0">
   <div>
     <div class="eyebrow" data-i18n="heroEyebrow">A DIFFERENT WAY TO FIND YOUR NEXT WATCH</div>
@@ -178,6 +460,7 @@ footer{
       從心情開始探索 ↗
     </button>
   </div>
+
   <div class="poster-art">
     <div class="poster-caption">
       <small>ONE MOOD. ONE STORY.</small>
@@ -285,6 +568,7 @@ footer{
     <button class="primary" id="quizBtn" type="button" data-i18n="quizButton">即將推出</button>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -295,6 +579,7 @@ footer{
 <div class="tmdb-note">
   This product uses the TMDB API but is not endorsed or certified by TMDB.
 </div>
+
 </div>
 
 <script>
@@ -383,7 +668,8 @@ quizTitle:"Which screen character are you?",
 quizText:"Answer a few light questions and discover your story-character type. The quiz is still in development.",
 quizButton:"Coming soon",
 footer:"A story for the way you feel.",
-kindAll:"Movie or TV",kindMovie:"Movie",kindTV:"TV series",
+kindAll:"Movie or TV",
+kindMovie:"Movie",kindTV:"TV series",
 gRelax:"Relax",gLaugh:"Have a laugh",
 gUnderstood:"Feel understood",gMoved:"Feel moved",
 gSurprise:"Get surprised",gThink:"Reflect",
@@ -498,6 +784,13 @@ function rating(x){
   return Number(x.vote_average||0);
 }
 
+function ratingText(x){
+  const value=rating(x);
+  return value>0
+    ? `${value.toFixed(1)}/10`
+    : (english?"Not rated yet":"尚無評分");
+}
+
 function year(x){
   const d=x.release_date||"";
   return d.slice(0,4)||(english?"Year unknown":"年份未提供");
@@ -559,9 +852,9 @@ function relatedCard(x,i){
     ${poster
       ?`<img src="${poster}" alt="${title} poster" loading="lazy">`
       :`<div class="poster-placeholder"></div>`}
-    <h4>${i}. ${title}</h4>
+    <h4>${i+1}. ${title}</h4>
     <p>${kindName(x)} · ${year(x)}</p>
-    <p>${tr("rating")}: ${rating(x).toFixed(1)}/10</p>
+    <p>${tr("rating")}: ${ratingText(x)}</p>
     <p>${esc(x.overview||tr("noOverview"))}</p>
   </article>`;
 }
@@ -623,7 +916,12 @@ async function recommend(){
     );
 
     const similar=(sim.results||[])
-      .filter(x=>x&&x.id!==best.id&&x.poster_path)
+      .filter(x=>
+        x &&
+        x.id!==best.id &&
+        x.poster_path &&
+        rating(x)>0
+      )
       .slice(0,3);
 
     const moodLabel=selectedMoods.map(m=>
@@ -650,7 +948,7 @@ async function recommend(){
           <div class="eyebrow">${tr("pick")}</div>
           <h3>${title}</h3>
           <div class="meta">
-            ${tr("rating")}: ${rating(best).toFixed(1)}/10
+            ${tr("rating")}: ${ratingText(best)}
           </div>
           <p>${esc(best.overview||tr("noOverview"))}</p>
           <p class="meta">
